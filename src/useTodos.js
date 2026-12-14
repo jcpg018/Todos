@@ -1,7 +1,7 @@
 import React from 'react';
 
-// 1. Crear el Contexto
-const TodoContext = React.createContext();
+
+
 
 // Hook personalizado para LocalStorage
 function useLocalStorage(itemName, initialValue) {
@@ -44,8 +44,8 @@ function useLocalStorage(itemName, initialValue) {
   return { item, saveItem, loading, error };
 }
 
-// 2. Crear el Proveedor (TodoProvider)
-function TodoProvider({ children }) {
+
+function useTodos() {
   const {
     item: todos,
     saveItem: saveTodos,
@@ -91,9 +91,9 @@ const addTodo = (text) => {
 
   
 
-  return (
-    <TodoContext.Provider
-      value={{
+  return {
+   
+      
         loading,
         error,
         completedTodos,
@@ -107,12 +107,9 @@ const addTodo = (text) => {
         setOpemModal,
         addTodo,
 
-      }}
-    >
-      {children}
-    </TodoContext.Provider>
-  );
+             
+  
+};
 }
 
-// Exportamos el Contexto y el Proveedor
-export { TodoContext, TodoProvider };
+export { useTodos };

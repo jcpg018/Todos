@@ -1,8 +1,7 @@
 //import logo from './platzi.webp';
 
 import React from 'react';
-import { TodoProvider, TodoContext } from './TodoContext';
-
+import {useTodos} from './useTodos';
 import { TodoList } from './TodoList';
 import { TodoItem } from './TodoItem';
 import { CreateTodoButton } from './CreateTodoButton';
@@ -27,7 +26,7 @@ import { TodoSearch } from './TodoSearch';
 
 ] */
 
-function AppUI ()  {
+function App ()  {
 
  const {
     error,
@@ -40,10 +39,9 @@ function AppUI ()  {
     totalTodos,
     searchValue, 
     setSearchValue,
-  } = React.useContext(TodoContext);
-
-
-
+    setOpemModal,
+    addTodo,
+  } = useTodos();
 
 return (
 
@@ -98,7 +96,7 @@ return (
         ))}
       </TodoList>
 
-      <CreateTodoButton />
+      <CreateTodoButton setOpemModal={setOpemModal} />
 
         {openModal  && (
 
@@ -106,7 +104,7 @@ return (
 
              <Modal>
 
-               <TodoForm/>
+               <TodoForm addTodo={addTodo} setOpemModal={setOpemModal}/>
               
 
              </Modal>
@@ -122,18 +120,7 @@ return (
 
 
 }
-function App() {
 
-  return (               
-
-         <TodoProvider>
-            <AppUI/>
-        </TodoProvider>
-  )
-     
-   
-
-}
 export default App;
 
 

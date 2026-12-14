@@ -1,11 +1,11 @@
 
 import React from 'react';
 import './createTodoButton.css';
-import { TodoContext } from './TodoContext';
 
-function CreateTodoButton() {
 
-    const { setOpemModal } = React.useContext(TodoContext);
+function CreateTodoButton({setOpemModal}) {
+
+   
 
 
     const onClickButton = () => {

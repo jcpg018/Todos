@@ -1,12 +1,12 @@
 import React from "react";
-import { TodoContext } from "./TodoContext";
+
 import './TodoFrom.css';
 
-function TodoForm ()  {
+function TodoForm ({addTodo, setOpemModal})  {
 
 const [newTodoValue, setnewTodoValue] = React.useState('');
 
-const {addTodo, setOpemModal} = React.useContext(TodoContext);
+
 
 const onChange = (event) => {
 
