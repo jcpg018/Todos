@@ -2,8 +2,7 @@
 
 import React from 'react';
 import { TodoProvider, TodoContext } from './TodoContext';
-import { TodoCounter } from './TodoCounter';
-import { TodoSearch } from './TodoSearch';
+
 import { TodoList } from './TodoList';
 import { TodoItem } from './TodoItem';
 import { CreateTodoButton } from './CreateTodoButton';
@@ -12,9 +11,9 @@ import {TodosError} from  './Todoserror';
 import {EmptyTodos} from './EmptyTodos';
 import { Modal } from './Modal';
 import { TodoForm } from './Todofrom';
-
-
-
+import {TodoHeader} from './TodoHader';
+import { TodoCounter } from './TodoCounter';
+import { TodoSearch } from './TodoSearch';
 
 
 /* const defaulTodos = [
@@ -37,6 +36,10 @@ function AppUI ()  {
     toggleCompleteTodo,
     deleteTodo,
     openModal,
+    completedTodos, 
+    totalTodos,
+    searchValue, 
+    setSearchValue,
   } = React.useContext(TodoContext);
 
 
@@ -45,8 +48,33 @@ function AppUI ()  {
 return (
 
  <>
-      <TodoCounter />
-      <TodoSearch />
+
+
+     <TodoHeader>
+
+         <TodoCounter
+         totalTodos={totalTodos}
+         completedTodos={completedTodos}
+         
+         
+         
+         />
+
+
+         <TodoSearch
+         
+            searchValue={searchValue}
+            setSearchValue={setSearchValue}
+                
+         
+         />
+
+
+
+
+     </TodoHeader>
+      
+   
 
       <TodoList>
         {error && <TodosError />}
